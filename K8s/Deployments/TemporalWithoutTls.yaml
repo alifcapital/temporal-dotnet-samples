@@ -42,41 +42,6 @@ spec:
                 configMapKeyRef:
                   name: shared-env
                   key: DatabaseOptions__Host
-            - name: TEMPORAL_TLS_REQUIRE_CLIENT_AUTH
-              value: "true"
-            - name: TEMPORAL_TLS_FRONTEND_CERT
-              value: "/etc/temporal/certs/server.crt"
-            - name: TEMPORAL_TLS_FRONTEND_KEY
-              value: "/etc/temporal/certs/server.key"
-            - name: TEMPORAL_TLS_FRONTEND_SERVER_NAME
-              value: "temporal-server"
-            - name: TEMPORAL_TLS_CLIENT1_CA_CERT
-              value: "/etc/temporal/certs/ca.crt"
-            - name: TEMPORAL_TLS_SERVER_CERT
-              value: "/etc/temporal/certs/server.crt"
-            - name: TEMPORAL_TLS_SERVER_KEY
-              value: "/etc/temporal/certs/server.key"
-            - name: TEMPORAL_TLS_SERVER_CA_CERT
-              value: "/etc/temporal/certs/ca.crt"
-            - name: TEMPORAL_TLS_INTERNODE_SERVER_NAME
-              value: "temporal-server"
-            - name: TEMPORAL_TLS_CA
-              value: "/etc/temporal/certs/ca.crt"
-            - name: TEMPORAL_TLS_CERT
-              value: "/etc/temporal/client-certs/client.crt"
-            - name: TEMPORAL_TLS_KEY
-              value: "/etc/temporal/client-certs/client.key"
-            - name: TEMPORAL_TLS_SERVER_NAME
-              value: "temporal-server"
-            - name: TEMPORAL_TLS_DISABLE_HOST_VERIFICATION
-              value: "true"
-          volumeMounts:
-            - name: temporal-tls
-              mountPath: /etc/temporal/certs
-              readOnly: true
-            - name: temporal-tls-volume
-              mountPath: /etc/temporal/client-certs
-              readOnly: true
           ports:
             - containerPort: 7233
               name: grpc
@@ -93,13 +58,6 @@ spec:
             limits:
               memory: "2Gi"
               cpu: "1000m"
-      volumes:
-        - name: temporal-tls
-          secret:
-            secretName: temporal-tls-server
-        - name: temporal-tls-volume
-          secret:
-            secretName: temporal-tls-client
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -120,28 +78,12 @@ spec:
         - name: temporal-ui
           image: temporalio/ui:2.45.3
           env:
-            - name: TEMPORAL_DEFAULT_NAMESPACE
-              value: "default"
             - name: TEMPORAL_ADDRESS
               value: "temporal-server:7233"
+            - name: TEMPORAL_CORS_ORIGINS
+              value: "http://localhost:3000"
             - name: TEMPORAL_UI_PORT
               value: "8080"
-            - name: TEMPORAL_TLS_CA
-              value: "/etc/temporal/certs/ca.crt"
-            - name: TEMPORAL_TLS_CERT
-              value: "/etc/temporal/certs/client.crt"
-            - name: TEMPORAL_TLS_KEY
-              value: "/etc/temporal/certs/client.key"
-            - name: TEMPORAL_TLS_ENABLE_HOST_VERIFICATION
-              value: "false"
-            - name: TEMPORAL_TLS_SERVER_NAME
-              value: "temporal-server"
-            - name: TEMPORAL_AUTH_ENABLED
-              value: "false"
-          volumeMounts:
-            - name: temporal-tls-volume
-              mountPath: /etc/temporal/certs
-              readOnly: true
           resources:
             requests:
               memory: "256Mi"
@@ -149,7 +91,3 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
-      volumes:
-        - name: temporal-tls-volume
-          secret:
-            secretName: temporal-tls-client
