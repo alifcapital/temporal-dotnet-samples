@@ -1,6 +1,6 @@
 ﻿using OrderService.Activities;
-using OrderService.Attributes;
 using Shared.Contracts;
+using Shared.Contracts.Attributes;
 using Temporalio.Exceptions;
 using Temporalio.Workflows;
 

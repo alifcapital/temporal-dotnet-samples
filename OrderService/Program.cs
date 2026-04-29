@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OrderService.Activities;
 using OrderService.Contracts;
-using OrderService.Extensions;
 using OrderService.Repositories;
 using OrderService.Workflows;
 using Shared.Contracts;
+using Shared.Contracts.Extensions;
 using Temporalio.Client;
 using Temporalio.Extensions.Hosting;
 using Temporalio.Extensions.OpenTelemetry;

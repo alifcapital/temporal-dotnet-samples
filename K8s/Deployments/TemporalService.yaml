@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: temporal-server
+  namespace: cbs-test
+spec:
+  type: LoadBalancer
+  selector:
+    component: temporal-server
+  ports:
+    - port: 7233
+      targetPort: 7233
+      name: grpc-rpc
+    - port: 7234
+      targetPort: 7234
+      name: membership
+    - port: 7235
+      targetPort: 7235
+      name: metrics
+    - port: 7239
+      targetPort: 7239
+      name: cluster
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: temporal-ui
+  namespace: cbs-test
+spec:
+  type: LoadBalancer
+  selector:
+    component: temporal-ui
+  ports:
+    - port: 8233
+      targetPort: 8080
+      name: http
+

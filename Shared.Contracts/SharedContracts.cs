@@ -32,13 +32,13 @@ public record PaymentRequest(
     Guid CustomerId,
     decimal Amount,
     string Currency,
-    string? WorkflowId = null,
-    string? WorkflowRunId = null);
+    string WorkflowId = null,
+    string WorkflowRunId = null);
 
 public record PaymentResult(
     Guid PaymentId,
     bool Success,
-    string? FailureReason = null);
+    string FailureReason = null);
 
 public record InventoryReserveRequest(
     Guid OrderId,
@@ -48,7 +48,7 @@ public record InventoryReserveRequest(
 public record InventoryReserveResult(
     Guid ReservationId,
     bool Success,
-    string? FailureReason = null);
+    string FailureReason = null);
 
 public record DeliveryRequest(
     Guid OrderId,
@@ -59,7 +59,7 @@ public record DeliveryRequest(
 public record DeliveryResult(
     Guid DeliveryId,
     bool Success,
-    string? FailureReason = null);
+    string FailureReason = null);
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
 public enum PaymentApprovalStatus
@@ -73,10 +73,10 @@ public record PaymentApproval(
     Guid PaymentId,
     PaymentApprovalStatus Status,
     DateTime CreatedAt,
-    string? WorkflowId = null,
-    string? WorkflowRunId = null,
+    string WorkflowId = null,
+    string WorkflowRunId = null,
     DateTime? ApprovedAt = null,
-    string? ApprovedBy = null);
+    string ApprovedBy = null);
 
 public record SendSms(
     Guid CustomerId,

@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "Bash(curl -s https://api.github.com/repos/temporalio/docker-builds/branches)",
+      "Bash(curl -s https://api.github.com/repos/temporalio/docker-builds)",
+      "Bash(curl -s https://api.github.com/repos/temporalio/docker-builds/contents/docker)",
+      "Bash(curl -s https://api.github.com/repos/temporalio/temporal/contents/docker)",
+      "Bash(curl *)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:docs.temporal.io)",
+      "Bash(unzip -p lib/net462/Temporalio.dll)",
+      "Bash(powershell.exe -Command ' *)",
+      "Bash(kubectl logs *)",
+      "Bash(kubectl get *)",
+      "Bash(kubectl describe *)",
+      "Bash(openssl x509 *)",
+      "Bash(kubectl exec *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(k\\) for k in d.keys\\(\\)]\")",
+      "Bash(openssl version *)",
+      "Bash(openssl genrsa *)",
+      "Bash(openssl req *)",
+      "Bash(printf 'extendedKeyUsage=clientAuth\\\\n')",
+      "Bash(rm D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/server_ext.cnf D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/client_ext.cnf D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/server.csr D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/client.csr D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/ca.srl)",
+      "Bash(kubectl create *)",
+      "Bash(kubectl apply *)",
+      "Bash(cp D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/ca.crt D:/Repos/Alif/temporal-dotnet-samples/OrderService/temporal-certs/ca.crt)",
+      "Bash(cp D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/client.crt D:/Repos/Alif/temporal-dotnet-samples/OrderService/temporal-certs/client.crt)",
+      "Bash(cp D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/client.key D:/Repos/Alif/temporal-dotnet-samples/OrderService/temporal-certs/client.key)",
+      "Bash(cp D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/ca.crt D:/Repos/Alif/temporal-dotnet-samples/Shared.Contracts/temporal-certs/ca.crt)",
+      "Bash(cp D:/Repos/Alif/temporal-dotnet-samples/K8s/temporal-certs/client.crt D:/Repos/Alif/temporal-dotnet-samples/Shared.Contracts/temporal-certs/client.crt)",
+      "Bash(kubectl rollout *)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(list\\(d.keys\\(\\)\\)\\)\")",
+      "Bash(dotnet run *)"
+    ]
+  }
+}

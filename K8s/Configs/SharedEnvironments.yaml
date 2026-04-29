@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shared-env
+  namespace: cbs-test
+data:
+  ASPNETCORE_ENVIRONMENT: "Dev"
+  
+  Kestrel__Endpoints__Http__Url: "http://*:8080"
+  Kestrel__Endpoints__Http2__Url: "http://*:8081"
+  
+  ApplicationDefaultOptions__DefaultLanguage: "ru"
+  ApplicationDefaultOptions__DefaultCurrency: "TJS"
+  
+  DatabaseOptions__Host: "postgresql-db"
+  DatabaseOptions__Port: "5433"
+  DatabaseOptions__UserName: "postgres"
+  
+  RedisOptions__ConnectionString: "redis:6379"
+  RedisOptions__InstanceName: "cbs"
+  
+  ElasticsearchOptions__Url: "http://elasticsearch:9200/"
+  ElasticsearchOptions__UserName: "elastic"
+  
+  UserActivityLogsOptions__IndexPrefix: "activity-logs"
+  UserActivityLogsOptions__EnablePublishing: "false"
+  UserActivityLogsOptions__PublishingInterval: "30"
+  
+  AuthOptions__Issuer: "AuthService"
+  AuthOptions__Audience: "cbs"
+  AuthOptions__AuthHost: "http://auth-service:7202"
+  
+  RabbitMQSettings__DefaultSettings__IsEnabled: "false"
+  RabbitMQSettings__DefaultSettings__UseInbox: "false"
+  RabbitMQSettings__DefaultSettings__HostName: ""
+  RabbitMQSettings__DefaultSettings__UserName: ""
+  RabbitMQSettings__DefaultSettings__VirtualHost: ""
+  RabbitMQSettings__DefaultSettings__ExchangeType: "topic"
+  RabbitMQSettings__DefaultSettings__UseTls: "false"
+  RabbitMQSettings__DefaultSettings__SslProtocolVersion: "Tls12"
+  RabbitMQSettings__DefaultSettings__ClientCertPath: ""
+  RabbitMQSettings__DefaultSettings__ClientKeyPath: ""
+  RabbitMQSettings__DefaultSettings__QueueArguments__x-queue-type: "classic"
+  
+  InboxAndOutbox__Inbox__IsEnabled: "false"
+  InboxAndOutbox__Inbox__TableName: "inbox"
+  InboxAndOutbox__Inbox__MaxConcurrency: "10"
+  InboxAndOutbox__Inbox__TryCount: "5"
+  InboxAndOutbox__Inbox__TryAfterMinutes: "5"
+  InboxAndOutbox__Inbox__SecondsToDelayProcessEvents: "1"
+  InboxAndOutbox__Outbox__IsEnabled: "false"
+  InboxAndOutbox__Outbox__TableName: "outbox"
+  InboxAndOutbox__Outbox__MaxConcurrency: "10"
+  InboxAndOutbox__Outbox__TryCount: "5"
+  InboxAndOutbox__Outbox__TryAfterMinutes: "5"
+  InboxAndOutbox__Outbox__SecondsToDelayProcessEvents: "1"
+  
+  InvestigationOptions__OtlpTracingHost: "http://jaeger:4317"
+  InvestigationOptions__OtlpTracingClientHost: ""
+  InvestigationOptions__ShouldUseOpenTelemetry: "true"
+  InvestigationOptions__TracingMinimumLogLevel: "Information"
+  InvestigationOptions__DefaultMinimumLogLevel: "Information"
+  
+  OTEL_DOTNET_EXPERIMENTAL_ASPNETCORE_DISABLE_URL_QUERY_REDACTION: "true"
+  OTEL_DOTNET_EXPERIMENTAL_HTTPCLIENT_DISABLE_URL_QUERY_REDACTION: "true"
+

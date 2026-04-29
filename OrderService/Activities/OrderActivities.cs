@@ -1,6 +1,6 @@
-﻿using OrderService.Attributes;
-using OrderService.Repositories;
+﻿using OrderService.Repositories;
 using Shared.Contracts;
+using Shared.Contracts.Attributes;
 using Temporalio.Activities;
 
 namespace OrderService.Activities;

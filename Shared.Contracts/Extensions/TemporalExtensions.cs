@@ -1,12 +1,13 @@
 using System.Reflection;
-using OrderService.Attributes;
-using Shared.Contracts;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Shared.Contracts.Attributes;
 using Temporalio.Client;
 using Temporalio.Extensions.Hosting;
 using Temporalio.Extensions.OpenTelemetry;
 using Temporalio.Workflows;
 
-namespace OrderService.Extensions;
+namespace Shared.Contracts.Extensions;
 
 public static class TemporalExtensions
 {
@@ -20,23 +21,39 @@ public static class TemporalExtensions
 
         private void AddTemporalClient(IConfiguration configuration)
         {
-            var temporalOptions = configuration.GetSection(nameof(TemporalOptions)).Get<TemporalOptions>() ??
-                                  new TemporalOptions();
+            var temporalOptions = configuration.GetSection(nameof(TemporalOptions)).Get<TemporalOptions>() ?? new TemporalOptions();
+            TlsOptions tlsOptions = null;
+            if (temporalOptions.UseTls)
+            {
+                if (!File.Exists(temporalOptions.CaCertPem) || !File.Exists(temporalOptions.CaCertPem) ||
+                    !File.Exists(temporalOptions.CaCertPem))
+                    throw new Exception(
+                        "The TLS is enabled for the Temporal, but all required certificate files are not found. Make sure the file paths for CA certificate, client certificate and client private key are correct.");
+
+                tlsOptions = new TlsOptions
+                {
+                    ServerRootCACert = File.ReadAllBytes(temporalOptions.CaCertPem),
+                    ClientCert = File.ReadAllBytes(temporalOptions.ClientCertPem),
+                    ClientPrivateKey = File.ReadAllBytes(temporalOptions.ClientKeyPem),
+                    Domain = string.IsNullOrEmpty(temporalOptions.ServerName) ? null : temporalOptions.ServerName,
+                };
+            }
+
             services.AddTemporalClient(options =>
             {
                 options.TargetHost = temporalOptions.Host;
                 options.Namespace = temporalOptions.Namespace;
 
                 if (temporalOptions.UseTls)
-                    options.Tls = new TlsOptions();
+                    options.Tls = tlsOptions;
 
                 options.Interceptors = [new TracingInterceptor()];
             });
         }
-        
+
         private void RegisterWorkflowsAndWorkers()
         {
-            Assembly[] assemblies = [typeof(Program).Assembly];
+            Assembly[] assemblies = [Assembly.GetEntryAssembly()];
             var allTemporalClassTypes = assemblies
                 .SelectMany(a => a.GetTypes())
                 .Where(t => t is { IsClass: true, IsAbstract: false } && t.GetCustomAttribute<TemporalTaskQueueAttribute>() != null)

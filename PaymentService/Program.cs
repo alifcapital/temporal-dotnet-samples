@@ -2,6 +2,7 @@
 using PaymentService.Repositories;
 using PaymentService.Services;
 using Shared.Contracts;
+using Shared.Contracts.Extensions;
 using Temporalio.Client;
 using Temporalio.Extensions.Hosting;
 using Temporalio.Extensions.OpenTelemetry;
@@ -12,24 +13,25 @@ builder.AddServiceDefaults();
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<IPaymentService, PaymentService.Services.PaymentService>();
 builder.Services.AddSingleton<IApprovalRepository, ApprovalRepository>();
+builder.Services.RegisterTemporalWithWorkflowsAndWorkers(builder.Configuration);
 
-var temporalOptions = new TemporalOptions();
-// 1. Register Temporal client with TLS
-builder.Services.AddTemporalClient(options =>
-{
-    options.TargetHost = temporalOptions.Host;
-    options.Namespace = temporalOptions.Namespace;
-
-    if (temporalOptions.UseTls)
-        options.Tls = new TlsOptions();
-
-    options.Interceptors = [new TracingInterceptor()];
-});
-
-// 2. Worker reuses that client
-builder.Services
-    .AddHostedTemporalWorker(taskQueue: TemporalTaskQueues.Payment)
-    .AddScopedActivities<PaymentActivities>();
+// var temporalOptions = new TemporalOptions();
+// // 1. Register Temporal client with TLS
+// builder.Services.AddTemporalClient(options =>
+// {
+//     options.TargetHost = temporalOptions.Host;
+//     options.Namespace = temporalOptions.Namespace;
+//
+//     if (temporalOptions.UseTls)
+//         options.Tls = new TlsOptions();
+//
+//     options.Interceptors = [new TracingInterceptor()];
+// });
+//
+// // 2. Worker reuses that client
+// builder.Services
+//     .AddHostedTemporalWorker(taskQueue: TemporalTaskQueues.Payment)
+//     .AddScopedActivities<PaymentActivities>();
 
 var app = builder.Build();
 
@@ -57,8 +59,7 @@ app.MapGet("/payments/{paymentId}/approval", async (Guid paymentId, IApprovalRep
 
         return Results.Ok(approval);
     })
-    .WithName("GetPaymentApproval")
-    .WithOpenApi();
+    .WithName("GetPaymentApproval");
 
 app.MapPost("/payments/{paymentId}/approve",
         async (Guid paymentId, IPaymentService service, IApprovalRepository repo, ITemporalClient client) =>
@@ -74,15 +75,14 @@ app.MapPost("/payments/{paymentId}/approve",
             {
                 var handler1 = client.GetWorkflowHandle<IOrderWorkflow>(approval.WorkflowId);
                 await handler1.SignalAsync(wf => wf.WaitPaymentConfirmationAsync(PaymentApprovalStatus.Approved));
-                
+
                 // await client.GetWorkflowHandle<IOrderWorkflow>(approval.WorkflowId)
                 //     .SignalAsync(wf => wf.ReviewPaymentAsync(PaymentApprovalStatus.Approved));
             }
 
             return Results.Ok($"Payment {paymentId} approved");
         })
-    .WithName("ApprovePayment")
-    .WithOpenApi();
+    .WithName("ApprovePayment");
 
 app.MapPost("/payments/{paymentId}/reject",
         async (Guid paymentId, IPaymentService service, IApprovalRepository repo, ITemporalClient client) =>
@@ -100,7 +100,6 @@ app.MapPost("/payments/{paymentId}/reject",
 
             return Results.Ok($"Payment {paymentId} rejected");
         })
-    .WithName("RejectPayment")
-    .WithOpenApi();
+    .WithName("RejectPayment");
 
 app.Run();

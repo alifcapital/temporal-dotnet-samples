@@ -1,4 +1,4 @@
-namespace OrderService.Attributes;
+namespace Shared.Contracts.Attributes;
 
 /// <summary>
 /// Attribute to attach task queue name to the workflow or worker class of the Temporal.

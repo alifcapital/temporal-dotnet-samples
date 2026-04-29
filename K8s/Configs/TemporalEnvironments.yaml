@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: temporal-env
+  namespace: cbs-test
+data:
+  DB: "postgres12"
+  DBNAME: "temporal"
+  VISIBILITY_DBNAME: "temporal_visibility"

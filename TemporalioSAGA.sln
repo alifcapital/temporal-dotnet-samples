@@ -27,6 +27,38 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Aspire", "Aspire", "{594049
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SagaServiceDefaults", "SagaServiceDefaults\SagaServiceDefaults.csproj", "{151F65D5-2CD6-4D5A-BEB2-785E47E71968}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "K8s", "K8s", "{0BE8F575-B4B6-4E43-AA3C-2FFE993C64F1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Deployments", "Deployments", "{58F62A68-55CF-4E17-9EB3-28055808B910}"
+	ProjectSection(SolutionItems) = preProject
+		K8s\Deployments\TemporalWithoutTls.yaml = K8s\Deployments\TemporalWithoutTls.yaml
+		K8s\Deployments\TemporalWithTls.yaml = K8s\Deployments\TemporalWithTls.yaml
+		K8s\Deployments\TemporalService.yaml = K8s\Deployments\TemporalService.yaml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Certificates", "Certificates", "{6E7C9F0B-68FE-448C-A2FE-D7BC267AC8EE}"
+	ProjectSection(SolutionItems) = preProject
+		K8s\temporal-certs\ca.crt = K8s\temporal-certs\ca.crt
+		K8s\temporal-certs\client.crt = K8s\temporal-certs\client.crt
+		K8s\temporal-certs\client.key = K8s\temporal-certs\client.key
+		K8s\temporal-certs\server.crt = K8s\temporal-certs\server.crt
+		K8s\temporal-certs\server.key = K8s\temporal-certs\server.key
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configs", "Configs", "{B9692019-B75E-44B7-99C8-8FEBF6B9C629}"
+	ProjectSection(SolutionItems) = preProject
+		K8s\Configs\SharedEnvironments.yaml = K8s\Configs\SharedEnvironments.yaml
+		K8s\Configs\SharedSecret.yaml = K8s\Configs\SharedSecret.yaml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Scripts", "Scripts", "{7E78C10B-85D1-4A83-BB0D-9EB9F53A3F3F}"
+	ProjectSection(SolutionItems) = preProject
+		K8s\apply-tls-secrets.cmd = K8s\apply-tls-secrets.cmd
+		K8s\generate-certs.cmd = K8s\generate-certs.cmd
+		K8s\restart-temporal-without-tls.cmd = K8s\restart-temporal-without-tls.cmd
+		K8s\restart-temporal-with-tls.cmd = K8s\restart-temporal-with-tls.cmd
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -170,5 +202,10 @@ Global
 		{594049B4-36CC-440E-9A6E-B35C606D4AB9} = {615CDE64-D796-477C-BB05-4F95659C09C6}
 		{02CB21C5-F9B6-4D5F-88B3-046CD42E76D8} = {594049B4-36CC-440E-9A6E-B35C606D4AB9}
 		{151F65D5-2CD6-4D5A-BEB2-785E47E71968} = {594049B4-36CC-440E-9A6E-B35C606D4AB9}
+		{0BE8F575-B4B6-4E43-AA3C-2FFE993C64F1} = {615CDE64-D796-477C-BB05-4F95659C09C6}
+		{58F62A68-55CF-4E17-9EB3-28055808B910} = {0BE8F575-B4B6-4E43-AA3C-2FFE993C64F1}
+		{6E7C9F0B-68FE-448C-A2FE-D7BC267AC8EE} = {0BE8F575-B4B6-4E43-AA3C-2FFE993C64F1}
+		{B9692019-B75E-44B7-99C8-8FEBF6B9C629} = {0BE8F575-B4B6-4E43-AA3C-2FFE993C64F1}
+		{7E78C10B-85D1-4A83-BB0D-9EB9F53A3F3F} = {0BE8F575-B4B6-4E43-AA3C-2FFE993C64F1}
 	EndGlobalSection
 EndGlobal

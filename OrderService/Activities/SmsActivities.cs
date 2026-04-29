@@ -1,5 +1,5 @@
-﻿using OrderService.Attributes;
-using Shared.Contracts;
+﻿using Shared.Contracts;
+using Shared.Contracts.Attributes;
 using Temporalio.Activities;
 
 namespace OrderService.Activities;
