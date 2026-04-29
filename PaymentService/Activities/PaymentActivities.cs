@@ -1,10 +1,12 @@
 ﻿using PaymentService.Services;
 using Shared.Contracts;
+using Shared.Contracts.Attributes;
 using Temporalio.Activities;
 using Temporalio.Workflows;
 
 namespace PaymentService.Activities;
 
+[TemporalTaskQueue(TemporalTaskQueues.Payment)]
 public class PaymentActivities(IPaymentService service) : IPaymentActivities
 {
     [Activity]

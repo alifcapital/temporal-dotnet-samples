@@ -1,9 +1,11 @@
 ﻿using DeliveryService.Services;
 using Shared.Contracts;
+using Shared.Contracts.Attributes;
 using Temporalio.Activities;
 
 namespace DeliveryService.Activities;
 
+[TemporalTaskQueue(TemporalTaskQueues.Delivery)]
 public class DeliveryActivities(IDeliveryService service): IDeliveryActivities
 {
     [Activity]

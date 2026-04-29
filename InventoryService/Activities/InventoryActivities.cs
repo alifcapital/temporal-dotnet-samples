@@ -1,9 +1,11 @@
 ﻿using InventoryService.Repositories;
 using Shared.Contracts;
+using Shared.Contracts.Attributes;
 using Temporalio.Activities;
 
 namespace InventoryService.Activities;
 
+[TemporalTaskQueue(TemporalTaskQueues.Inventory)]
 public class InventoryActivities(IInventoryRepository repository) : IInventoryActivities
 {
     [Activity]
