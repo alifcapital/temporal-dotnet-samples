@@ -25,8 +25,8 @@ public static class TemporalExtensions
             TlsOptions tlsOptions = null;
             if (temporalOptions.UseTls)
             {
-                if (!File.Exists(temporalOptions.CaCertPem) || !File.Exists(temporalOptions.CaCertPem) ||
-                    !File.Exists(temporalOptions.CaCertPem))
+                if (!File.Exists(temporalOptions.CaCertPem) || !File.Exists(temporalOptions.ClientCertPem) ||
+                    !File.Exists(temporalOptions.ClientKeyPem))
                     throw new Exception(
                         "The TLS is enabled for the Temporal, but all required certificate files are not found. Make sure the file paths for CA certificate, client certificate and client private key are correct.");
 
@@ -34,8 +34,7 @@ public static class TemporalExtensions
                 {
                     ServerRootCACert = File.ReadAllBytes(temporalOptions.CaCertPem),
                     ClientCert = File.ReadAllBytes(temporalOptions.ClientCertPem),
-                    ClientPrivateKey = File.ReadAllBytes(temporalOptions.ClientKeyPem),
-                    Domain = string.IsNullOrEmpty(temporalOptions.ServerName) ? null : temporalOptions.ServerName,
+                    ClientPrivateKey = File.ReadAllBytes(temporalOptions.ClientKeyPem)
                 };
             }
 

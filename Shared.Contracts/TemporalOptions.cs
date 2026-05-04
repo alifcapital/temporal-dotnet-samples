@@ -2,12 +2,12 @@
 
 public class TemporalOptions
 {
-    private const bool RunInLocalMachine = true;
+    private const bool RunInLocalMachine = false;
 
     /// <summary>
     /// The host of Temporal server to connect to.
     /// </summary>
-    public string Host { get; set; } = RunInLocalMachine ? "localhost:7233" : "test-cbs-temporal-grpc.alif.tj:443";
+    public string Host { get; set; } = RunInLocalMachine ? "localhost:7233" : "cbs-temporal-grpc.alif.tj:443";
 
     /// <summary>
     /// Indicates whether to use TLS to connect to Temporal server.
@@ -33,10 +33,4 @@ public class TemporalOptions
     /// PEM content of the client private key matching ClientCertPem. Required when UseTls is true.
     /// </summary>
     public string ClientKeyPem { get; set; }
-
-    /// <summary>
-    /// Override the TLS server name used for certificate verification.
-    /// Required when the connection address (e.g. test-cbs-temporal-grpc.alif.tj) differs from the CN/SAN in the server certificate.
-    /// </summary>
-    public string ServerName { get; set; }
 }
