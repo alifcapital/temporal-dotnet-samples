@@ -7,7 +7,7 @@ public class TemporalOptions
     /// <summary>
     /// The host of Temporal server to connect to.
     /// </summary>
-    public string Host { get; set; } = RunInLocalMachine ? "localhost:7233" : "cbs-temporal-grpc.alif.tj:443";
+    public string Host { get; set; } = RunInLocalMachine ? "localhost:7233" : "cbs-temporal.alif.tj:7233";
 
     /// <summary>
     /// Indicates whether to use TLS to connect to Temporal server.
